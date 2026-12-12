@@ -442,3 +442,20 @@
 .danger-text {
   color: #ff6b6b;
 }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack .aform-actions {
+  bottom: 0;
+}
+
+/* La vista previa usa el mismo componente que la carta. */
+.field .promo {
+  margin: 0;
+  color: var(--text);
+  font-weight: 400;
+}

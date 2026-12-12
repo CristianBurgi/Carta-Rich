@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase.js'
 import { friendlyError, isSessionError, SESSION_EXPIRED } from './lib.js'
 import Products from './Products.jsx'
 import Categories from './Categories.jsx'
+import PromoForm from './PromoForm.jsx'
 import './admin.css'
 
 const TABS = [
@@ -12,7 +13,7 @@ const TABS = [
   ['places', 'Locales y redes'],
 ]
 
-const SECTIONS = { products: Products, categories: Categories }
+const SECTIONS = { products: Products, categories: Categories, promo: PromoForm }
 
 function Login({ notice }) {
   const [busy, setBusy] = useState(false)

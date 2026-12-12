@@ -54,8 +54,9 @@ export async function removeImage(url) {
 // al guardar se borra la foto anterior; al cancelar, la recién subida.
 export function usePhoto(original, prefix, ctx) {
   const [url, setUrl] = useState(original ?? null)
+  const [saved, setSaved] = useState(original ?? null) // la que está guardada en la base
   const [busy, setBusy] = useState(false)
-  const temp = url && url !== original ? url : null
+  const temp = url && url !== saved ? url : null
 
   async function pick(file) {
     if (!file) return
@@ -82,7 +83,10 @@ export function usePhoto(original, prefix, ctx) {
     busy,
     pick,
     clear,
-    commit: () => (original && original !== url ? removeImage(original) : undefined),
+    commit() {
+      if (saved && saved !== url) removeImage(saved)
+      setSaved(url)
+    },
     discard: () => (temp ? removeImage(temp) : undefined),
   }
 }
