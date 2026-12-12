@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { formatPrice } from '../lib/format.js'
+import { logoOnError, productImage } from '../lib/images.js'
 
 // Se cierra con la X, tocando el fondo, con Escape o con Atrás del celular.
 // Todas pasan por history.back(): App cierra la capa al recibir popstate.
@@ -21,8 +22,9 @@ export default function ProductSheet({ product, onAdd }) {
           ×
         </button>
         <img
-          className={product.image_url ? 'sheet-img' : 'sheet-img placeholder'}
-          src={product.image_url || '/logo-rich-icono.png'}
+          className="sheet-img"
+          src={productImage(product)}
+          onError={logoOnError}
           alt=""
         />
         <div className="sheet-body">

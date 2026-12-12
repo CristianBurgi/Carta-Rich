@@ -1,4 +1,5 @@
 import { priceLabel } from '../lib/format.js'
+import { logoOnError, productImage } from '../lib/images.js'
 
 // El "+" es un botón hermano (no va dentro de la fila) para no abrir el detalle.
 export default function ProductRow({ product, onOpen, onAdd }) {
@@ -8,7 +9,8 @@ export default function ProductRow({ product, onOpen, onAdd }) {
       <button className="row-main" onClick={() => onOpen(product)}>
         <img
           className="thumb"
-          src={product.image_url || '/logo-rich-icono.png'}
+          src={productImage(product)}
+          onError={logoOnError}
           alt=""
           width="72"
           height="72"
