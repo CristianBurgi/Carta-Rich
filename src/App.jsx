@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase.js'
+import Footer from './components/Footer.jsx'
+import Promo from './components/Promo.jsx'
 import CategoryTabs from './components/CategoryTabs.jsx'
 import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
@@ -93,6 +95,7 @@ export default function App() {
       <header className="header">
         <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
       </header>
+      {menu.promo && <Promo promo={menu.promo} />}
       <CategoryTabs sections={menu.sections} />
       <main>
         {menu.sections.map((s) => (
@@ -104,6 +107,7 @@ export default function App() {
           </section>
         ))}
       </main>
+      <Footer locations={menu.locations} settings={menu.settings} />
       {selected && <ProductSheet product={selected} />}
     </div>
   )

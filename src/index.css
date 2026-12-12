@@ -289,3 +289,86 @@ button {
   width: 100%;
   margin-top: 8px;
 }
+
+.promo {
+  margin: 4px 16px 12px;
+  overflow: hidden;
+  background: var(--card);
+  border: 2px solid var(--orange);
+  border-radius: 16px;
+}
+
+.promo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.promo-body {
+  padding: 12px 16px 14px;
+}
+
+.promo-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #121212;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.promo-body p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.promo-body .promo-price {
+  color: var(--orange);
+  font-size: 1.25rem;
+}
+
+.footer {
+  margin-top: 24px;
+  padding: 24px 16px 32px;
+  border-top: 1px solid #2a2a2a;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.locations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.locations li {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.locations strong,
+.locations a {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.social {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0 0;
+}
+
+.copy {
+  margin: 24px 0 0;
+  text-align: center;
+}

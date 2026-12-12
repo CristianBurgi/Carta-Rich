@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { formatPrice } from '../lib/format.js'
 
 // Se cierra con la X, tocando el fondo, con Escape o con Atrás del celular.
-// onClose lo llama App desde popstate; acá solo se dispara history.back().
+// Todas pasan por history.back(): App cierra el detalle al recibir popstate.
 export default function ProductSheet({ product }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && history.back()
