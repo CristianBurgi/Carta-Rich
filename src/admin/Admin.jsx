@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { friendlyError, isSessionError, SESSION_EXPIRED } from './lib.js'
 import Products from './Products.jsx'
+import Categories from './Categories.jsx'
 import './admin.css'
 
 const TABS = [
@@ -11,7 +12,7 @@ const TABS = [
   ['places', 'Locales y redes'],
 ]
 
-const SECTIONS = { products: Products }
+const SECTIONS = { products: Products, categories: Categories }
 
 function Login({ notice }) {
   const [busy, setBusy] = useState(false)

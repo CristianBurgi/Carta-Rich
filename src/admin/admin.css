@@ -425,3 +425,20 @@
     transform: rotate(360deg);
   }
 }
+
+.crow {
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.crow:first-of-type {
+  margin-top: 12px;
+}
+
+.admin .crow input[type='text'] {
+  font-weight: 700;
+}
+
+.danger-text {
+  color: #ff6b6b;
+}
