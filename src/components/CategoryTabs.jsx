@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { scrollToMenuTop } from '../lib/scroll.js'
 
 export default function CategoryTabs({ sections, active, onSelect }) {
   const barRef = useRef(null)
@@ -17,9 +18,7 @@ export default function CategoryTabs({ sections, active, onSelect }) {
 
   function select(id) {
     onSelect(id)
-    // Si ya se bajó, vuelve al principio de la categoría (la barra queda arriba).
-    const top = barRef.current.offsetTop
-    if (window.scrollY > top) window.scrollTo({ top })
+    scrollToMenuTop()
   }
 
   return (

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { supabase } from './lib/supabase.js'
 import Footer from './components/Footer.jsx'
 import Promo from './components/Promo.jsx'
 import CategoryTabs from './components/CategoryTabs.jsx'
+import { scrollToMenuTop } from './lib/scroll.js'
 import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
 
@@ -41,20 +42,29 @@ export default function App() {
   const [error, setError] = useState(false)
   const [selected, setSelected] = useState(null)
   const [activeId, setActiveId] = useState(null)
+  const sheetOpen = useRef(false)
 
   // Historial: principal (sin estado) → categoría elegida → detalle abierto.
   // Atrás cierra el detalle; desde una categoría vuelve a la principal.
   useEffect(() => {
     const onPop = () => {
-      setSelected(null)
+      if (sheetOpen.current) {
+        sheetOpen.current = false
+        setSelected(null)
+        return
+      }
       setActiveId(history.state?.cat ?? null)
+      scrollToMenuTop()
     }
+    // El scroll lo maneja la app; si no, el navegador restaura el de la entrada anterior.
+    history.scrollRestoration = 'manual'
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   function openProduct(product) {
     history.pushState({ cat: activeId, sheet: true }, '')
+    sheetOpen.current = true
     setSelected(product)
   }
 
