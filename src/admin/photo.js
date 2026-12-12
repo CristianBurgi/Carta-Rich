@@ -8,7 +8,7 @@ const TARGET_BYTES = 200_000
 
 // JPEG y no WebP: Safari en iPhone no genera WebP desde canvas (devuelve PNG).
 // Baja la calidad de a 0,1 hasta quedar debajo de 200 KB.
-export async function compressImage(file) {
+async function compressImage(file) {
   let bitmap
   try {
     bitmap = await createImageBitmap(file) // respeta la rotación EXIF de las fotos del celular
@@ -33,7 +33,7 @@ export async function compressImage(file) {
   return blob
 }
 
-export async function uploadImage(blob, prefix) {
+async function uploadImage(blob, prefix) {
   const path = `${prefix}-${Date.now()}.jpg`
   const { error } = await supabase.storage
     .from(BUCKET)
