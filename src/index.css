@@ -160,3 +160,38 @@ button {
   border: 1px solid var(--muted);
   color: var(--muted);
 }
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-current='true'] {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #121212;
+}

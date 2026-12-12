@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase.js'
+import CategoryTabs from './components/CategoryTabs.jsx'
 import ProductRow from './components/ProductRow.jsx'
 
 async function loadMenu() {
@@ -78,6 +79,7 @@ export default function App() {
       <header className="header">
         <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
       </header>
+      <CategoryTabs sections={menu.sections} />
       <main>
         {menu.sections.map((s) => (
           <section key={s.id} id={`cat-${s.id}`} className="section">
