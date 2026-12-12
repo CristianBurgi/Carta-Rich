@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { validateProduct } from './lib.js'
+import { LOGO, productImage } from '../lib/images.js'
+import { removeImage, usePhoto } from './photo.js'
+import PhotoField from './PhotoField.jsx'
 import Switch from './Switch.jsx'
 
 const toForm = (product, categories) => ({
@@ -21,10 +24,16 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }))
+  const photo = usePhoto(product.image_url, `products/${product.id ?? 'nuevo'}`, ctx)
 
-  const onPop = useRef(onClose)
+  // Cerrar sin guardar (Volver o Atrás) borra la foto recién subida.
+  const done = useRef(false)
+  const onPop = useRef(null)
   useEffect(() => {
-    onPop.current = onClose
+    onPop.current = () => {
+      if (!done.current) photo.discard()
+      onClose()
+    }
   })
   useEffect(() => {
     history.pushState({ form: true }, '')
@@ -52,7 +61,7 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
 
   async function save(e) {
     e.preventDefault()
-    const { row, error } = validateProduct({ ...form, image_url: product.image_url })
+    const { row, error } = validateProduct({ ...form, image_url: photo.url })
     if (error) return setError(error)
     setError(null)
     // Nuevo o cambiado de categoría: va último en su categoría.
@@ -63,6 +72,8 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
     const { data, error: dbError } = await query.select().single()
     setSaving(false)
     if (dbError) return ctx.fail(dbError)
+    done.current = true
+    photo.commit()
     ctx.notify('Guardado')
     onSaved(data)
     close()
@@ -74,6 +85,9 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
     const { error } = await supabase.from('products').delete().eq('id', product.id)
     setSaving(false)
     if (error) return ctx.fail(error)
+    done.current = true
+    photo.discard()
+    removeImage(product.image_url)
     ctx.notify('Producto borrado')
     onDeleted(product.id)
     close()
@@ -109,6 +123,11 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
           Descripción
           <textarea value={form.description} onChange={(e) => set('description')(e.target.value)} />
         </label>
+
+        <div className="field">
+          Foto
+          <PhotoField photo={photo} fallback={isNew ? LOGO : productImage({ id: product.id })} />
+        </div>
 
         <Switch label="Tiene opciones (ej: unidad / docena)" checked={form.hasOptions} onChange={toggleOptions} />
 
@@ -175,8 +194,8 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
         )}
 
         <div className="aform-actions">
-          <button className="btn big" disabled={saving}>
-            {saving ? 'Guardando…' : 'Guardar'}
+          <button className="btn big" disabled={saving || photo.busy}>
+            {photo.busy ? 'Subiendo foto…' : saving ? 'Guardando…' : 'Guardar'}
           </button>
         </div>
 

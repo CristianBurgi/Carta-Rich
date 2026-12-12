@@ -96,6 +96,9 @@ insert into storage.buckets (id, name, public)
 values ('product-images', 'product-images', true)
 on conflict (id) do nothing;
 
+-- Storage pide select para borrar archivos (remove); sin esto no borra y no avisa.
+create policy "admin select images" on storage.objects
+  for select to authenticated using (bucket_id = 'product-images');
 create policy "admin insert images" on storage.objects
   for insert to authenticated with check (bucket_id = 'product-images');
 create policy "admin update images" on storage.objects
