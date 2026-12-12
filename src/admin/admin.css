@@ -123,7 +123,7 @@
 
 .toolbar {
   position: sticky;
-  top: 61px;
+  top: 56px; /* debajo de las pestañas (sticky); se superpone 1-2 px a propósito */
   z-index: 5;
   display: flex;
   gap: 8px;
