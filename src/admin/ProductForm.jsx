@@ -82,7 +82,7 @@ export default function ProductForm({ product, categories, nextSortOrder, onClos
   async function remove() {
     if (!confirm(`¿Borrar "${product.name}"? No se puede deshacer.`)) return
     setSaving(true)
-    const { error } = await supabase.from('products').delete().eq('id', product.id)
+    const { error } = await supabase.from('products').delete().eq('id', product.id).select('id').single()
     setSaving(false)
     if (error) return ctx.fail(error)
     done.current = true

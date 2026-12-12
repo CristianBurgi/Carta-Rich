@@ -61,6 +61,7 @@ assert.equal(normalizeUrl('https://wa.me/5493810000000'), 'https://wa.me/5493810
 // Errores
 assert.ok(isSessionError({ code: '42501', message: 'permission denied for table products' }))
 assert.ok(isSessionError({ statusCode: '403', message: 'new row violates row-level security policy' }))
+assert.ok(isSessionError({ code: 'PGRST116', message: 'Cannot coerce the result to a single JSON object' }))
 assert.ok(!isSessionError({ code: '23503' }))
 assert.equal(friendlyError({ code: 'PGRST303' }), SESSION_EXPIRED)
 assert.equal(friendlyError({ code: 'invalid_credentials', status: 400 }), 'Email o contraseña incorrectos')

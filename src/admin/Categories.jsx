@@ -70,7 +70,7 @@ export default function Categories({ ctx }) {
     if (error) return ctx.fail(error)
     if (count > 0) return ctx.notify('Mové o borrá sus productos primero', true)
     if (!confirm(`¿Borrar la categoría "${c.name}"?`)) return
-    const { error: delError } = await supabase.from('categories').delete().eq('id', c.id)
+    const { error: delError } = await supabase.from('categories').delete().eq('id', c.id).select('id').single()
     if (delError) return ctx.fail(delError)
     setCategories((cs) => cs.filter((x) => x.id !== c.id))
     ctx.notify('Categoría borrada')

@@ -27,4 +27,13 @@ const { error: insErr } = await supabase
   .from('categories').insert({ name: 'no debería existir' })
 check('anon no puede insertar', !!insErr, insErr?.message ?? 'el insert funcionó: revisar RLS')
 
+// Con la anon key el update no da error: la RLS lo deja sin filas. Mismo nombre, así no cambia nada.
+const { data: upd, error: updErr } = await supabase
+  .from('products').update({ name: 'Americana' }).eq('name', 'Americana').select('id')
+check('anon no puede modificar', !!updErr || upd.length === 0, updErr?.message ?? `filas modificadas: ${upd.length}`)
+
+const { error: upErr } = await supabase.storage
+  .from('product-images').upload(`check/anon-${Date.now()}.txt`, 'x', { contentType: 'text/plain' })
+check('anon no puede subir fotos', !!upErr, upErr?.message ?? 'la subida funcionó: revisar policies de storage')
+
 process.exit(failed ? 1 : 0)

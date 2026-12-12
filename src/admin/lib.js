@@ -2,10 +2,12 @@
 
 export const SESSION_EXPIRED = 'Tu sesión venció, volvé a ingresar'
 
-// Sin sesión válida, supabase-js manda la escritura como anon y la RLS la rechaza.
+// Sin sesión válida, supabase-js manda la escritura como anon. La RLS rechaza el insert
+// (42501), pero un update o delete no da error: no toca ninguna fila. Por eso cada
+// update/delete del panel termina en .select().single(), que con 0 filas da PGRST116.
 export function isSessionError(e) {
   if (!e) return false
-  if (['42501', 'PGRST301', 'PGRST302', 'PGRST303'].includes(e.code)) return true
+  if (['42501', 'PGRST116', 'PGRST301', 'PGRST302', 'PGRST303'].includes(e.code)) return true
   if (e.status === 401 || e.statusCode === '401') return true
   return /row-level security|jwt expired/i.test(e.message ?? '')
 }

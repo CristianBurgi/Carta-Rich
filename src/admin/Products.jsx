@@ -97,7 +97,7 @@ export default function Products({ ctx }) {
     const before = products.find((p) => p.id === id)
     const undo = Object.fromEntries(Object.keys(patch).map((k) => [k, before[k]]))
     setProducts((ps) => ps.map((p) => (p.id === id ? { ...p, ...patch } : p)))
-    const { error } = await supabase.from('products').update(patch).eq('id', id)
+    const { error } = await supabase.from('products').update(patch).eq('id', id).select('id').single()
     if (error) {
       setProducts((ps) => ps.map((p) => (p.id === id ? { ...p, ...undo } : p)))
       return ctx.fail(error)
