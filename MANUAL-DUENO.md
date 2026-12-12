@@ -132,7 +132,7 @@ Avisale a la persona de contacto que figura más abajo, que es quien la cambia.
 2. Probá con otra conexión, por ejemplo pasando de Wi-Fi a datos o al revés.
 3. Si sigue sin cargar, avisá a:
 
-   **[completar: nombre y WhatsApp]**
+   **Cristian** · WhatsApp **381 526-7964** ([abrir chat](https://wa.me/5493815267964))
 
    Mandale una captura de pantalla de lo que ves y a qué hora pasó.
 
