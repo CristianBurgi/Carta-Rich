@@ -1,16 +1,30 @@
-# React + Vite
+# Carta Rich
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Carta digital de Rich Burger. Vite + React + Supabase.
 
-Currently, two official plugins are available:
+## Levantarlo en local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requiere Node 20.6 o más nuevo.
 
-## React Compiler
+```
+npm install
+cp .env.example .env   # completar con los datos de Supabase
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Configurar Supabase (una sola vez)
 
-## Expanding the Oxlint configuration
+1. Crear un proyecto en supabase.com.
+2. En **SQL Editor**, correr `supabase/schema.sql` y después `supabase/seed.sql`.
+   - `seed.sql` arranca con un `truncate`: **borra todo lo cargado**. Correrlo solo en la instalación inicial.
+3. En **Authentication → Users**, crear el usuario admin a mano (Add user, con email y contraseña).
+4. En **Authentication → Sign In / Providers**, **desactivar "Allow new users to sign up"**. Si queda activado, cualquiera podría registrarse y tendría permisos de admin.
+5. En **Project Settings → API**, copiar la Project URL y la anon (public) key al `.env`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Verificar
+
+```
+node --env-file=.env scripts/check-seed.js
+```
+
+Con la anon key, comprueba que hay 9 categorías, 61 productos y empanadas con 3 opciones, y que no se puede insertar.
