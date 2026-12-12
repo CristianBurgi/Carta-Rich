@@ -5,6 +5,7 @@ import { logoOnError, productImage } from '../lib/images.js'
 import { matches, moveItem, parsePrice } from './lib.js'
 import { bySortOrder, saveOrder } from './db.js'
 import Switch from './Switch.jsx'
+import ProductForm from './ProductForm.jsx'
 
 // Tocar el precio lo vuelve editable ahí mismo: Enter o salir del campo guarda, Escape cancela.
 function PriceCell({ product, onSave, onOpen, notify }) {
@@ -70,7 +71,7 @@ export default function Products({ ctx }) {
   const [products, setProducts] = useState([])
   const [loadError, setLoadError] = useState(false)
   const [query, setQuery] = useState('')
-  const [, setEditing] = useState(null)
+  const [editing, setEditing] = useState(null) // producto abierto en el formulario; {} es nuevo
 
   function load() {
     return Promise.all([
@@ -212,6 +213,21 @@ export default function Products({ ctx }) {
           </section>
         )
       })}
+      {editing && (
+        <ProductForm
+          product={editing}
+          categories={categories}
+          nextSortOrder={(categoryId) =>
+            Math.max(0, ...products.filter((p) => p.category_id === categoryId).map((p) => p.sort_order)) + 1
+          }
+          onClose={() => setEditing(null)}
+          onSaved={(row) =>
+            setProducts((ps) => (ps.some((p) => p.id === row.id) ? ps.map((p) => (p.id === row.id ? row : p)) : [...ps, row]))
+          }
+          onDeleted={(id) => setProducts((ps) => ps.filter((p) => p.id !== id))}
+          ctx={ctx}
+        />
+      )}
     </>
   )
 }
