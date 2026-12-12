@@ -42,16 +42,34 @@ export default function App() {
   const [selected, setSelected] = useState(null)
   const [activeId, setActiveId] = useState(null)
 
-  // El detalle abierto ocupa una entrada del historial: Atrás lo cierra.
+  // Historial: principal (sin estado) → categoría elegida → detalle abierto.
+  // Atrás cierra el detalle; desde una categoría vuelve a la principal.
   useEffect(() => {
-    const onPop = () => setSelected(null)
+    const onPop = () => {
+      setSelected(null)
+      setActiveId(history.state?.cat ?? null)
+    }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   function openProduct(product) {
-    history.pushState({ sheet: true }, '')
+    history.pushState({ cat: activeId, sheet: true }, '')
     setSelected(product)
+  }
+
+  function selectCategory(id) {
+    const onCategory = history.state?.cat != null
+    if (id === menu.sections[0].id) {
+      // La primera categoría es la principal.
+      if (onCategory) history.back()
+    } else if (onCategory) {
+      history.replaceState({ cat: id }, '')
+      setActiveId(id)
+    } else {
+      history.pushState({ cat: id }, '')
+      setActiveId(id)
+    }
   }
 
   function fetchMenu() {
@@ -100,7 +118,7 @@ export default function App() {
         <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
       </header>
       {menu.promo && <Promo promo={menu.promo} />}
-      <CategoryTabs sections={menu.sections} active={current?.id} onSelect={setActiveId} />
+      <CategoryTabs sections={menu.sections} active={current?.id} onSelect={selectCategory} />
       <main>
         {current && (
           <section className="section">
