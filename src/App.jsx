@@ -40,17 +40,22 @@ async function loadMenu() {
 export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
-  const [selected, setSelected] = useState(null)
   const [activeId, setActiveId] = useState(null)
-  const sheetOpen = useRef(false)
+  // Capas abiertas encima de la carta (detalle, pedido, resumen), cada una con su entrada
+  // en el historial. El ref es para leerla dentro del listener de popstate.
+  const [overlays, setOverlaysState] = useState([])
+  const overlaysRef = useRef([])
+  const setOverlays = (next) => {
+    overlaysRef.current = next
+    setOverlaysState(next)
+  }
 
-  // Historial: principal (sin estado) → categoría elegida → detalle abierto.
-  // Atrás cierra el detalle; desde una categoría vuelve a la principal.
+  // Historial: principal (sin estado) → categoría elegida → capas.
+  // Atrás cierra la capa de arriba; sin capas, desde una categoría vuelve a la principal.
   useEffect(() => {
     const onPop = () => {
-      if (sheetOpen.current) {
-        sheetOpen.current = false
-        setSelected(null)
+      if (overlaysRef.current.length > 0) {
+        setOverlays(overlaysRef.current.slice(0, -1))
         return
       }
       setActiveId(history.state?.cat ?? null)
@@ -62,11 +67,12 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  function openProduct(product) {
-    history.pushState({ cat: activeId, sheet: true }, '')
-    sheetOpen.current = true
-    setSelected(product)
+  function openOverlay(overlay) {
+    history.pushState({ cat: activeId, overlay: true }, '')
+    setOverlays([...overlaysRef.current, overlay])
   }
+
+  const openProduct = (product) => openOverlay({ type: 'product', product })
 
   function selectCategory(id) {
     const onCategory = history.state?.cat != null
@@ -140,7 +146,9 @@ export default function App() {
         )}
       </main>
       <Footer locations={menu.locations} settings={menu.settings} />
-      {selected && <ProductSheet product={selected} />}
+      {overlays.map((o, i) =>
+        o.type === 'product' ? <ProductSheet key={i} product={o.product} /> : null,
+      )}
     </div>
   )
 }
