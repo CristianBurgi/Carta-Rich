@@ -70,3 +70,93 @@ button {
   text-align: center;
   color: var(--muted);
 }
+
+.header {
+  padding: 20px 16px 12px;
+  text-align: center;
+}
+
+.header img {
+  width: auto;
+  height: auto;
+  max-width: 70%;
+  max-height: 22vh;
+}
+
+.section {
+  padding: 16px 16px 8px;
+  /* deja lugar para la barra de pestañas fija al hacer scroll */
+  scroll-margin-top: 56px;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border: 0;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row.out {
+  opacity: 0.5;
+}
+
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-name {
+  font-weight: 700;
+  color: #fff;
+}
+
+.row-desc {
+  color: var(--muted);
+  font-size: 0.875rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.row-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.price {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+}

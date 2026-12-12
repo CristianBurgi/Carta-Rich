@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase.js'
+import ProductRow from './components/ProductRow.jsx'
 
 async function loadMenu() {
   const [categories, products, locations, settings, promo] = await Promise.all([
@@ -72,5 +73,21 @@ export default function App() {
     )
   }
 
-  return <div className="app" />
+  return (
+    <div className="app">
+      <header className="header">
+        <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
+      </header>
+      <main>
+        {menu.sections.map((s) => (
+          <section key={s.id} id={`cat-${s.id}`} className="section">
+            <h2>{s.name}</h2>
+            {s.products.map((p) => (
+              <ProductRow key={p.id} product={p} onOpen={() => {}} />
+            ))}
+          </section>
+        ))}
+      </main>
+    </div>
+  )
 }
