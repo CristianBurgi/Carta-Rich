@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "node scripts/check-cart.js",
+    "test": "node scripts/check-cart.js && node scripts/check-admin.js",
     "preview": "vite preview"
   },
   "dependencies": {

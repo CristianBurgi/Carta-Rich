@@ -1,0 +1,481 @@
+/* Panel admin. Se carga solo con /admin (va en el chunk del panel). */
+
+.admin {
+  padding-bottom: 96px;
+}
+
+.admin-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.admin-top img {
+  margin-right: auto;
+}
+
+.admin-top a,
+.ghost {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.ghost {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.admin-main {
+  padding: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn.big {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.login img {
+  width: 200px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.login h1 {
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.admin input[type='text'],
+.admin input[type='search'],
+.admin input[type='url'],
+.admin select,
+.admin textarea,
+.login input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.admin textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.admin input:focus,
+.admin select:focus,
+.admin textarea:focus,
+.login input:focus {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.form-error {
+  margin: 0;
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.toast.error {
+  background: #ff6b6b;
+  white-space: normal;
+}
+
+.status-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 0;
+  color: var(--muted);
+}
+
+.toolbar {
+  position: sticky;
+  top: 56px; /* debajo de las pestañas (sticky); se superpone 1-2 px a propósito */
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  margin: -16px -16px 0;
+  padding: 12px 16px;
+  background: var(--bg);
+}
+
+.toolbar .btn {
+  flex: none;
+  min-height: 48px;
+}
+
+.acat {
+  margin-top: 20px;
+}
+
+.acat h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--orange);
+  font-size: 1.3rem;
+}
+
+.arow {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.arow.hidden .athumb,
+.arow.hidden .aname {
+  opacity: 0.45;
+}
+
+.athumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.athumb.placeholder {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.aname {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aprice,
+.aprice-input {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 10px;
+  border: 1px dashed #444;
+  border-radius: 10px;
+  background: none;
+  color: var(--orange);
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+}
+
+.admin .aprice-input {
+  width: 110px;
+  border: 2px solid var(--orange);
+  background: var(--card);
+  font: inherit;
+  font-weight: 700;
+  outline: none;
+}
+
+.arow-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: #444;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: var(--orange);
+}
+
+.switch input:checked::after {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.aform {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.aform form {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aform-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 8px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.aform-top h2 {
+  font-size: 1.2rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.options legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.option-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 44px;
+  gap: 8px;
+}
+
+.add-option {
+  align-self: flex-start;
+  color: var(--orange);
+}
+
+.switches {
+  display: flex;
+  gap: 24px;
+}
+
+.aform-actions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 12px 16px;
+  background: var(--bg);
+}
+
+.danger {
+  min-height: 48px;
+  border: 1px solid #ff6b6b;
+  border-radius: 999px;
+  background: none;
+  color: #ff6b6b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.photo-img {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.photo-img.placeholder {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.photo-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.photo-btns .btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.uploading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #444;
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.crow {
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.crow:first-of-type {
+  margin-top: 12px;
+}
+
+.admin .crow input[type='text'] {
+  font-weight: 700;
+}
+
+.danger-text {
+  color: #ff6b6b;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack .aform-actions {
+  bottom: 0;
+}
+
+/* La vista previa usa el mismo componente que la carta. */
+.field .promo {
+  margin: 0;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.card {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.admin .card input[type='text'] {
+  background: var(--bg);
+}
+
+.section-title {
+  margin-top: 8px;
+  color: var(--orange);
+  font-size: 1.3rem;
+}
+
+.hint {
+  margin: 0;
+}

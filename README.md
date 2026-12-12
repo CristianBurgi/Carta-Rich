@@ -20,6 +20,17 @@ npm run dev
 3. En **Authentication → Users**, crear el usuario admin a mano (Add user, con email y contraseña).
 4. En **Authentication → Sign In / Providers**, **desactivar "Allow new users to sign up"**. Si queda activado, cualquiera podría registrarse y tendría permisos de admin.
 5. En **Project Settings → API**, copiar la Project URL y la anon (public) key al `.env`.
+6. Si la base se creó antes de la Fase 4 (panel admin), correr también `supabase/fase-4.sql`. Agrega la policy de storage que hace falta para borrar fotos viejas del bucket. `schema.sql` ya la incluye.
+
+## Panel admin
+
+En `/admin` (por ejemplo `https://<dominio>/admin`). Se ingresa con el usuario creado en el paso 3. Si hace falta cambiar la contraseña, se hace desde Supabase (**Authentication → Users**).
+
+- **Productos:** tocar el precio para editarlo ahí mismo (Enter o salir del campo guarda). Los interruptores y las flechas ↑ ↓ guardan al tocarlos. Tocar el nombre abre la ficha completa, con la foto.
+- **Fotos:** se comprimen en el celular antes de subir (JPEG, 1000 px como máximo, menos de 200 KB). Al reemplazarlas o borrar el producto, la vieja se borra del bucket.
+- **Categorías, Promo, Locales y redes:** cada pestaña guarda con su botón o al tocar el interruptor.
+
+El panel va en un chunk aparte (`React.lazy`), así que no suma peso a la carta pública.
 
 ## Verificar
 
@@ -27,7 +38,9 @@ npm run dev
 node --env-file=.env scripts/check-seed.js
 ```
 
-Con la anon key, comprueba que hay 9 categorías, 61 productos y empanadas con 3 opciones, y que no se puede insertar.
+Con la anon key, comprueba que hay 9 categorías, 61 productos y empanadas con 3 opciones, y que no se puede insertar, modificar ni subir fotos.
+
+Ojo: con la anon key un update **no da error**: la RLS lo deja sin filas. Por eso el panel pide de vuelta la fila en cada update o delete; si no vuelve ninguna, asume que la sesión venció.
 
 ### Prueba manual: categoría oculta
 
