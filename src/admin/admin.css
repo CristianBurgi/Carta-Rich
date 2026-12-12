@@ -459,3 +459,23 @@
   color: var(--text);
   font-weight: 400;
 }
+
+.card {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.admin .card input[type='text'] {
+  background: var(--bg);
+}
+
+.section-title {
+  margin-top: 8px;
+  color: var(--orange);
+  font-size: 1.3rem;
+}
+
+.hint {
+  margin: 0;
+}

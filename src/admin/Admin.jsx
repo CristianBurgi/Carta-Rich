@@ -4,6 +4,7 @@ import { friendlyError, isSessionError, SESSION_EXPIRED } from './lib.js'
 import Products from './Products.jsx'
 import Categories from './Categories.jsx'
 import PromoForm from './PromoForm.jsx'
+import Places from './Places.jsx'
 import './admin.css'
 
 const TABS = [
@@ -13,7 +14,7 @@ const TABS = [
   ['places', 'Locales y redes'],
 ]
 
-const SECTIONS = { products: Products, categories: Categories, promo: PromoForm }
+const SECTIONS = { products: Products, categories: Categories, promo: PromoForm, places: Places }
 
 function Login({ notice }) {
   const [busy, setBusy] = useState(false)
@@ -119,7 +120,9 @@ export default function Admin() {
           </button>
         ))}
       </nav>
-      <main className="admin-main">{Section ? <Section ctx={ctx} /> : <p className="muted">Próximamente</p>}</main>
+      <main className="admin-main">
+        <Section key={tab} ctx={ctx} />
+      </main>
       {toast && (
         <div key={toast.at} className={toast.error ? 'toast error' : 'toast'} role="status">
           {toast.text}
