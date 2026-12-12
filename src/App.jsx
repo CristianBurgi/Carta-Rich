@@ -40,6 +40,7 @@ export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
   const [selected, setSelected] = useState(null)
+  const [activeId, setActiveId] = useState(null)
 
   // El detalle abierto ocupa una entrada del historial: Atrás lo cierra.
   useEffect(() => {
@@ -90,22 +91,25 @@ export default function App() {
     )
   }
 
+  // Se muestra solo la categoría elegida; al abrir, la primera.
+  const current = menu.sections.find((s) => s.id === activeId) ?? menu.sections[0]
+
   return (
     <div className="app">
       <header className="header">
         <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
       </header>
       {menu.promo && <Promo promo={menu.promo} />}
-      <CategoryTabs sections={menu.sections} />
+      <CategoryTabs sections={menu.sections} active={current?.id} onSelect={setActiveId} />
       <main>
-        {menu.sections.map((s) => (
-          <section key={s.id} id={`cat-${s.id}`} className="section">
-            <h2>{s.name}</h2>
-            {s.products.map((p) => (
+        {current && (
+          <section className="section">
+            <h2>{current.name}</h2>
+            {current.products.map((p) => (
               <ProductRow key={p.id} product={p} onOpen={openProduct} />
             ))}
           </section>
-        ))}
+        )}
       </main>
       <Footer locations={menu.locations} settings={menu.settings} />
       {selected && <ProductSheet product={selected} />}

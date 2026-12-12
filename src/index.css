@@ -85,8 +85,6 @@ button {
 
 .section {
   padding: 16px 16px 8px;
-  /* deja lugar para la barra de pestañas fija al hacer scroll */
-  scroll-margin-top: 56px;
 }
 
 .section h2 {

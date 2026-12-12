@@ -1,22 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-export default function CategoryTabs({ sections }) {
-  const [active, setActive] = useState(sections[0]?.id)
+export default function CategoryTabs({ sections, active, onSelect }) {
   const barRef = useRef(null)
-
-  // La sección activa es la que cruza una franja fina debajo de la barra.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number(e.target.id.slice(4)))
-        }
-      },
-      { rootMargin: '-60px 0px -70% 0px' },
-    )
-    for (const s of sections) observer.observe(document.getElementById(`cat-${s.id}`))
-    return () => observer.disconnect()
-  }, [sections])
 
   // Mantiene la pestaña activa visible dentro de la barra.
   useEffect(() => {
@@ -30,6 +15,13 @@ export default function CategoryTabs({ sections }) {
     }
   }, [active])
 
+  function select(id) {
+    onSelect(id)
+    // Si ya se bajó, vuelve al principio de la categoría (la barra queda arriba).
+    const top = barRef.current.offsetTop
+    if (window.scrollY > top) window.scrollTo({ top })
+  }
+
   return (
     <nav className="tabs" ref={barRef}>
       {sections.map((s) => (
@@ -37,9 +29,7 @@ export default function CategoryTabs({ sections }) {
           key={s.id}
           className="tab"
           aria-current={s.id === active}
-          onClick={() =>
-            document.getElementById(`cat-${s.id}`).scrollIntoView({ behavior: 'smooth' })
-          }
+          onClick={() => select(s.id)}
         >
           {s.name}
         </button>
