@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase.js'
 import CategoryTabs from './components/CategoryTabs.jsx'
 import ProductRow from './components/ProductRow.jsx'
+import ProductSheet from './components/ProductSheet.jsx'
 
 async function loadMenu() {
   const [categories, products, locations, settings, promo] = await Promise.all([
@@ -36,6 +37,19 @@ async function loadMenu() {
 export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
+  const [selected, setSelected] = useState(null)
+
+  // El detalle abierto ocupa una entrada del historial: Atrás lo cierra.
+  useEffect(() => {
+    const onPop = () => setSelected(null)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  function openProduct(product) {
+    history.pushState({ sheet: true }, '')
+    setSelected(product)
+  }
 
   function fetchMenu() {
     loadMenu()
@@ -85,11 +99,12 @@ export default function App() {
           <section key={s.id} id={`cat-${s.id}`} className="section">
             <h2>{s.name}</h2>
             {s.products.map((p) => (
-              <ProductRow key={p.id} product={p} onOpen={() => {}} />
+              <ProductRow key={p.id} product={p} onOpen={openProduct} />
             ))}
           </section>
         ))}
       </main>
+      {selected && <ProductSheet product={selected} />}
     </div>
   )
 }
