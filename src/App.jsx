@@ -1,3 +1,76 @@
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase.js'
+
+async function loadMenu() {
+  const [categories, products, locations, settings, promo] = await Promise.all([
+    supabase.from('categories').select('id, name, sort_order, visible').order('sort_order'),
+    supabase.from('products').select('*').order('sort_order'),
+    supabase.from('locations').select('*').order('sort_order'),
+    supabase.from('settings').select('*').maybeSingle(),
+    // La RLS solo devuelve la promo si active = true.
+    supabase.from('promo').select('*').eq('active', true).maybeSingle(),
+  ])
+  for (const r of [categories, products, locations, settings, promo]) {
+    if (r.error) throw r.error
+  }
+
+  // La RLS ya filtra, pero por las dudas se repite en el cliente.
+  const sections = categories.data
+    .filter((c) => c.visible)
+    .map((c) => ({
+      ...c,
+      products: products.data.filter((p) => p.visible && p.category_id === c.id),
+    }))
+    .filter((c) => c.products.length > 0)
+
+  return {
+    sections,
+    locations: locations.data,
+    settings: settings.data,
+    promo: promo.data,
+  }
+}
+
 export default function App() {
+  const [menu, setMenu] = useState(null)
+  const [error, setError] = useState(false)
+
+  function fetchMenu() {
+    loadMenu()
+      .then(setMenu)
+      .catch((e) => {
+        console.error(e)
+        setError(true)
+      })
+  }
+
+  function retry() {
+    setError(false)
+    fetchMenu()
+  }
+
+  useEffect(fetchMenu, [])
+
+  if (error) {
+    return (
+      <div className="app status">
+        <img src="/logo-rich-icono.png" alt="" width="96" height="96" />
+        <p>No pudimos cargar la carta, probá de nuevo</p>
+        <button className="btn" onClick={retry}>
+          Reintentar
+        </button>
+      </div>
+    )
+  }
+
+  if (!menu) {
+    return (
+      <div className="app status">
+        <img src="/logo-rich-icono.png" alt="" width="96" height="96" />
+        <p>Cargando carta…</p>
+      </div>
+    )
+  }
+
   return <div className="app" />
 }
