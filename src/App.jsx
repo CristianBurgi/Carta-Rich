@@ -43,10 +43,18 @@ async function loadMenu() {
   }
 }
 
+// Una capa abierta no sobrevive a la recarga: su entrada pasa a ser la de la categoría.
+function initialCategory() {
+  const cat = history.state?.cat ?? null
+  if (history.state?.overlay) history.replaceState(cat == null ? null : { cat }, '')
+  return cat
+}
+
 export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
-  const [activeId, setActiveId] = useState(null)
+  // Al recargar, el navegador conserva el estado del historial: se arranca desde ahí.
+  const [activeId, setActiveId] = useState(initialCategory)
   const [cartItems, dispatch] = useCart()
   const [toast, setToast] = useState(null)
 
