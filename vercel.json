@@ -2,5 +2,6 @@
   "rewrites": [
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/(.*)", "destination": "/index.html" }
-  ]
+  ],
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 12 * * *" }]
 }
