@@ -1,9 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { formatPrice } from '../lib/format.js'
 
 // Se cierra con la X, tocando el fondo, con Escape o con Atrás del celular.
 // Todas pasan por history.back(): App cierra el detalle al recibir popstate.
-export default function ProductSheet({ product }) {
+export default function ProductSheet({ product, onAdd }) {
+  const [option, setOption] = useState(null)
+  const hasOptions = product.price == null
+  const price = hasOptions ? product.options.find((o) => o.label === option)?.price : product.price
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && history.back()
     document.addEventListener('keydown', onKey)
@@ -38,18 +41,33 @@ export default function ProductSheet({ product }) {
           {product.price != null ? (
             <p className="price sheet-price">{formatPrice(product.price)}</p>
           ) : (
-            <ul className="options">
+            <div className="option-btns" role="group" aria-label="Opciones">
               {product.options.map((o) => (
-                <li key={o.label}>
+                <button
+                  key={o.label}
+                  className="option-btn"
+                  aria-pressed={o.label === option}
+                  onClick={() => setOption(o.label)}
+                >
                   <span>{o.label}</span>
                   <span className="price">{formatPrice(o.price)}</span>
-                </li>
+                </button>
               ))}
-            </ul>
+            </div>
           )}
-          {/* Fase 3: acá va el botón real de agregar al carrito. */}
-          <button className="btn add" disabled>
-            Agregar (próximamente)
+          <button
+            className="btn add"
+            disabled={!product.in_stock || price == null}
+            onClick={() => {
+              onAdd(product, option)
+              history.back()
+            }}
+          >
+            {!product.in_stock
+              ? 'Sin stock'
+              : price == null
+                ? 'Elegí una opción'
+                : `Agregar · ${formatPrice(price)}`}
           </button>
         </div>
       </div>

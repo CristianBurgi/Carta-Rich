@@ -6,6 +6,7 @@ import CategoryTabs from './components/CategoryTabs.jsx'
 import { scrollToMenuTop } from './lib/scroll.js'
 import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
+import { useCart } from './lib/useCart.js'
 
 async function loadMenu() {
   const [categories, products, locations, settings, promo] = await Promise.all([
@@ -31,6 +32,7 @@ async function loadMenu() {
 
   return {
     sections,
+    productsById: new Map(sections.flatMap((s) => s.products).map((p) => [p.id, p])),
     locations: locations.data,
     settings: settings.data,
     promo: promo.data,
@@ -41,6 +43,20 @@ export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
   const [activeId, setActiveId] = useState(null)
+  const [, dispatch] = useCart()
+  const [toast, setToast] = useState(null)
+
+  // El toast se va solo; cada agregado nuevo reinicia el tiempo.
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 1500)
+    return () => clearTimeout(t)
+  }, [toast])
+
+  function addToCart(product, option) {
+    dispatch({ type: 'add', productId: product.id, option })
+    setToast({ text: `Agregado: ${product.name}${option ? ` · ${option}` : ''}`, at: Date.now() })
+  }
   // Capas abiertas encima de la carta (detalle, pedido, resumen), cada una con su entrada
   // en el historial. El ref es para leerla dentro del listener de popstate.
   const [overlays, setOverlaysState] = useState([])
@@ -90,7 +106,11 @@ export default function App() {
 
   function fetchMenu() {
     loadMenu()
-      .then(setMenu)
+      .then((m) => {
+        setMenu(m)
+        // Lo que ya no existe o no es visible se quita del carrito en silencio.
+        dispatch({ type: 'prune', productsById: m.productsById })
+      })
       .catch((e) => {
         console.error(e)
         setError(true)
@@ -102,7 +122,7 @@ export default function App() {
     fetchMenu()
   }
 
-  useEffect(fetchMenu, [])
+  useEffect(fetchMenu, [dispatch])
 
   if (error) {
     return (
@@ -140,14 +160,19 @@ export default function App() {
           <section className="section">
             <h2>{current.name}</h2>
             {current.products.map((p) => (
-              <ProductRow key={p.id} product={p} onOpen={openProduct} />
+              <ProductRow key={p.id} product={p} onOpen={openProduct} onAdd={addToCart} />
             ))}
           </section>
         )}
       </main>
       <Footer locations={menu.locations} settings={menu.settings} />
       {overlays.map((o, i) =>
-        o.type === 'product' ? <ProductSheet key={i} product={o.product} /> : null,
+        o.type === 'product' ? <ProductSheet key={i} product={o.product} onAdd={addToCart} /> : null,
+      )}
+      {toast && (
+        <div key={toast.at} className="toast" role="status">
+          {toast.text}
+        </div>
       )}
     </div>
   )
