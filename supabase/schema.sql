@@ -76,7 +76,10 @@ alter table promo      enable row level security;
 alter table settings   enable row level security;
 
 create policy "public read" on categories for select to anon using (visible = true);
-create policy "public read" on products   for select to anon using (visible = true);
+create policy "public read" on products   for select to anon using (
+  visible = true
+  and exists (select 1 from categories c where c.id = products.category_id and c.visible = true)
+);
 create policy "public read" on locations  for select to anon using (true);
 create policy "public read" on promo      for select to anon using (active = true);
 create policy "public read" on settings   for select to anon using (true);

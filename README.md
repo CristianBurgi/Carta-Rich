@@ -28,3 +28,11 @@ node --env-file=.env scripts/check-seed.js
 ```
 
 Con la anon key, comprueba que hay 9 categorías, 61 productos y empanadas con 3 opciones, y que no se puede insertar.
+
+### Prueba manual: categoría oculta
+
+Con la anon key no se puede ocultar una categoría, así que esto se prueba a mano:
+
+1. En **Table Editor → categories**, poner `visible = false` en "Papas".
+2. Correr el script: tiene que dar `FALLA 9 categorías (hay 8)` y `FALLA 61 productos (hay 55)`, porque los 6 productos de Papas dejan de verse.
+3. Volver a poner `visible = true` en "Papas" y correr el script otra vez: todo `OK`.
