@@ -32,6 +32,17 @@ En `/admin` (por ejemplo `https://<dominio>/admin`). Se ingresa con el usuario c
 
 El panel va en un chunk aparte (`React.lazy`), así que no suma peso a la carta pública.
 
+## Keep-alive de Supabase
+
+El plan gratuito de Supabase pausa el proyecto si tiene poca actividad durante 7 días ([docs](https://supabase.com/docs/guides/platform/free-project-pausing)). Si se pausa, la carta deja de cargar.
+
+Para evitarlo, un cron de Vercel llama una vez por día a `/api/keepalive`, que hace una lectura con la anon key. Se configura en `vercel.json`: corre todos los días entre las 12:00 y las 12:59 UTC (9 a 10 de Argentina). El plan Hobby solo garantiza la hora, no el minuto. Los crons corren solo en producción, no en los previews.
+
+- **Ver que corre:** en Vercel, **proyecto → Observability → Schedules → pestaña Cron Jobs → View Logs**. Cada ejecución aparece como un pedido a `/api/keepalive` con estado 200. Un 500 indica que Supabase no respondió.
+- **Probarlo a mano:** abrir `https://carta-rich.vercel.app/api/keepalive`. Tiene que mostrar `{"ok":true}`.
+- **Si Supabase igual se pausó:** en [supabase.com/dashboard](https://supabase.com/dashboard), entrar a la organización, elegir el proyecto y tocar **Resume project**. Tarda unos minutos. Un proyecto pausado se puede recuperar hasta un año después.
+- Las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` de Vercel las usan tanto el build como esta función.
+
 ## Verificar
 
 ```
