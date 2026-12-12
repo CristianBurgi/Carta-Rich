@@ -7,6 +7,7 @@ import { scrollToMenuTop } from './lib/scroll.js'
 import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
 import CartBar from './components/CartBar.jsx'
+import CartSheet from './components/CartSheet.jsx'
 import { resolveCart } from './lib/cart.js'
 import { useCart } from './lib/useCart.js'
 
@@ -171,7 +172,11 @@ export default function App() {
       </main>
       <Footer locations={menu.locations} settings={menu.settings} />
       {overlays.map((o, i) =>
-        o.type === 'product' ? <ProductSheet key={i} product={o.product} onAdd={addToCart} /> : null,
+        o.type === 'product' ? (
+          <ProductSheet key={i} product={o.product} onAdd={addToCart} />
+        ) : o.type === 'cart' ? (
+          <CartSheet key={i} cart={cart} dispatch={dispatch} onCashier={() => {}} />
+        ) : null,
       )}
       {cart.lines.length > 0 && (
         <CartBar count={cart.count} total={cart.total} onOpen={() => openOverlay({ type: 'cart' })} />
