@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { friendlyError, isSessionError, SESSION_EXPIRED } from './lib.js'
+import Products from './Products.jsx'
 import './admin.css'
 
 const TABS = [
@@ -10,7 +11,7 @@ const TABS = [
   ['places', 'Locales y redes'],
 ]
 
-const SECTIONS = {}
+const SECTIONS = { products: Products }
 
 function Login({ notice }) {
   const [busy, setBusy] = useState(false)
@@ -75,22 +76,26 @@ export default function Admin() {
     return () => clearTimeout(t)
   }, [toast])
 
+  // Estable entre renders: las secciones lo usan en sus efectos.
+  const ctx = useMemo(
+    () => ({
+      notify: (text, error = false) => setToast({ text, error, at: Date.now() }),
+      // Todo error de escritura pasa por acá: si la sesión venció, vuelve al login.
+      fail(e) {
+        console.error(e)
+        if (isSessionError(e)) {
+          setNotice(SESSION_EXPIRED)
+          supabase.auth.signOut({ scope: 'local' })
+          return
+        }
+        setToast({ text: friendlyError(e), error: true, at: Date.now() })
+      },
+    }),
+    [],
+  )
+
   if (session === undefined) return null
   if (!session) return <Login key={notice} notice={notice} />
-
-  const ctx = {
-    notify: (text, error = false) => setToast({ text, error, at: Date.now() }),
-    // Todo error de escritura pasa por acá: si la sesión venció, vuelve al login.
-    fail(e) {
-      console.error(e)
-      if (isSessionError(e)) {
-        setNotice(SESSION_EXPIRED)
-        supabase.auth.signOut({ scope: 'local' })
-        return
-      }
-      setToast({ text: friendlyError(e), error: true, at: Date.now() })
-    },
-  }
 
   const Section = SECTIONS[tab]
 
