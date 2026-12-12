@@ -427,3 +427,26 @@ button {
     transform: translate(-50%, 8px);
   }
 }
+
+/* Deja lugar para que la barra del carrito no tape el último producto. */
+.app.has-cart {
+  padding-bottom: 80px;
+}
+
+.cart-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 30%);
+}
+
+.cart-bar-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}

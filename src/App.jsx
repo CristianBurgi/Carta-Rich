@@ -6,6 +6,8 @@ import CategoryTabs from './components/CategoryTabs.jsx'
 import { scrollToMenuTop } from './lib/scroll.js'
 import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
+import CartBar from './components/CartBar.jsx'
+import { resolveCart } from './lib/cart.js'
 import { useCart } from './lib/useCart.js'
 
 async function loadMenu() {
@@ -43,7 +45,7 @@ export default function App() {
   const [menu, setMenu] = useState(null)
   const [error, setError] = useState(false)
   const [activeId, setActiveId] = useState(null)
-  const [, dispatch] = useCart()
+  const [cartItems, dispatch] = useCart()
   const [toast, setToast] = useState(null)
 
   // El toast se va solo; cada agregado nuevo reinicia el tiempo.
@@ -145,11 +147,13 @@ export default function App() {
     )
   }
 
+  const cart = resolveCart(cartItems, menu.productsById)
+
   // Se muestra solo la categoría elegida; al abrir, la primera.
   const current = menu.sections.find((s) => s.id === activeId) ?? menu.sections[0]
 
   return (
-    <div className="app">
+    <div className={cart.lines.length ? 'app has-cart' : 'app'}>
       <header className="header">
         <img src="/logo-rich.png" alt="Rich" width="975" height="395" />
       </header>
@@ -168,6 +172,9 @@ export default function App() {
       <Footer locations={menu.locations} settings={menu.settings} />
       {overlays.map((o, i) =>
         o.type === 'product' ? <ProductSheet key={i} product={o.product} onAdd={addToCart} /> : null,
+      )}
+      {cart.lines.length > 0 && (
+        <CartBar count={cart.count} total={cart.total} onOpen={() => openOverlay({ type: 'cart' })} />
       )}
       {toast && (
         <div key={toast.at} className="toast" role="status">
