@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { formatPrice } from '../lib/format.js'
-import { useModal } from '../lib/useModal.js'
 
 // Se cierra con la X, tocando el fondo, con Escape o con Atrás del celular.
-// Todas pasan por history.back(): App cierra el detalle al recibir popstate.
+// Todas pasan por history.back(): App cierra la capa al recibir popstate.
 export default function ProductSheet({ product, onAdd }) {
   const [option, setOption] = useState(null)
   const hasOptions = product.price == null
   const price = hasOptions ? product.options.find((o) => o.label === option)?.price : product.price
-  useModal()
 
   return (
     <div className="backdrop" onClick={() => history.back()}>

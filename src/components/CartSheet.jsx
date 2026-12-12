@@ -1,9 +1,6 @@
 import { formatPrice } from '../lib/format.js'
-import { useModal } from '../lib/useModal.js'
 
 export default function CartSheet({ cart, dispatch, onCashier }) {
-  useModal()
-
   function clear() {
     if (confirm('¿Vaciar el pedido?')) dispatch({ type: 'clear' })
   }

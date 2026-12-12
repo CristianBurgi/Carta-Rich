@@ -8,6 +8,7 @@ import ProductRow from './components/ProductRow.jsx'
 import ProductSheet from './components/ProductSheet.jsx'
 import CartBar from './components/CartBar.jsx'
 import CartSheet from './components/CartSheet.jsx'
+import CashierView from './components/CashierView.jsx'
 import { resolveCart } from './lib/cart.js'
 import { useCart } from './lib/useCart.js'
 
@@ -60,6 +61,7 @@ export default function App() {
     dispatch({ type: 'add', productId: product.id, option })
     setToast({ text: `Agregado: ${product.name}${option ? ` · ${option}` : ''}`, at: Date.now() })
   }
+
   // Capas abiertas encima de la carta (detalle, pedido, resumen), cada una con su entrada
   // en el historial. El ref es para leerla dentro del listener de popstate.
   const [overlays, setOverlaysState] = useState([])
@@ -68,6 +70,19 @@ export default function App() {
     overlaysRef.current = next
     setOverlaysState(next)
   }
+
+  // Con capas abiertas: el fondo no scrollea y Escape cierra la de arriba (igual que Atrás).
+  const hasOverlay = overlays.length > 0
+  useEffect(() => {
+    if (!hasOverlay) return
+    const onKey = (e) => e.key === 'Escape' && history.back()
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [hasOverlay])
 
   // Historial: principal (sin estado) → categoría elegida → capas.
   // Atrás cierra la capa de arriba; sin capas, desde una categoría vuelve a la principal.
@@ -175,8 +190,10 @@ export default function App() {
         o.type === 'product' ? (
           <ProductSheet key={i} product={o.product} onAdd={addToCart} />
         ) : o.type === 'cart' ? (
-          <CartSheet key={i} cart={cart} dispatch={dispatch} onCashier={() => {}} />
-        ) : null,
+          <CartSheet key={i} cart={cart} dispatch={dispatch} onCashier={() => openOverlay({ type: 'cashier' })} />
+        ) : (
+          <CashierView key={i} cart={cart} />
+        ),
       )}
       {cart.lines.length > 0 && (
         <CartBar count={cart.count} total={cart.total} onOpen={() => openOverlay({ type: 'cart' })} />
